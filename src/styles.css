@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-red: #C91824;
+  --color-brand-burgundy: #7F1018;
+  --color-brand-yellow: #F5B51B;
+  --color-brand-charcoal: #151515;
+  --color-brand-ivory: #FFF9EE;
+  --color-brand-cream: #F3EBDD;
+  --color-brand-graphite: #292929;
+  --color-brand-gold: #D9B45B;
+}
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    color: #292929;
+    background-color: #FFF9EE;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: 'Playfair Display', serif;
+    letter-spacing: -0.01em;
+  }
+
+  .font-cursive {
+    font-family: 'Great Vibes', cursive;
+  }
+
+  .font-serif {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-urdu {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    line-height: 1.8;
+  }
+}
+
+/* Pizza Chef Custom Theme Tokens */
+.bg-pizza-red {
+  background-color: #C91824;
+}
+
+.text-pizza-red {
+  color: #C91824;
+}
+
+.border-pizza-red {
+  border-color: #C91824;
+}
+
+.bg-pizza-burgundy {
+  background-color: #7F1018;
+}
+
+.text-pizza-burgundy {
+  color: #7F1018;
+}
+
+.bg-pizza-yellow {
+  background-color: #F5B51B;
+}
+
+.text-pizza-yellow {
+  color: #F5B51B;
+}
+
+.border-pizza-yellow {
+  border-color: #F5B51B;
+}
+
+.bg-pizza-charcoal {
+  background-color: #151515;
+}
+
+.text-pizza-charcoal {
+  color: #151515;
+}
+
+.bg-pizza-ivory {
+  background-color: #FFF9EE;
+}
+
+.bg-pizza-cream {
+  background-color: #F3EBDD;
+}
+
+.text-pizza-graphite {
+  color: #292929;
+}
+
+.text-pizza-gold {
+  color: #D9B45B;
+}
+
+.border-pizza-gold {
+  border-color: #D9B45B;
+}
+
+/* Primary CTA Button */
+.btn-primary-red {
+  background-color: #C91824;
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-primary-red:hover {
+  background-color: #7F1018;
+  box-shadow: 0 8px 20px -4px rgba(201, 24, 36, 0.4);
+  transform: translateY(-1px);
+}
+
+/* Golden Deals Button */
+.btn-gold-deal {
+  background-color: #F5B51B;
+  color: #151515;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-gold-deal:hover {
+  background-color: #D9B45B;
+  box-shadow: 0 8px 20px -4px rgba(245, 181, 27, 0.45);
+  transform: translateY(-1px);
+}
+
+/* Food Card Hover */
+.food-card-hover {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.food-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px -8px rgba(127, 16, 24, 0.12), 0 4px 12px -2px rgba(21, 21, 21, 0.06);
+  border-color: rgba(201, 24, 36, 0.35);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #151515;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C91824;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7F1018;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.25s ease-out forwards;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Pizza Chef",
+  "description": "Official restaurant web application for Pizza Chef - every bite yummy! Browse premier & regular pizzas, burgers, platters, midnight deals, family combos, and order online or via WhatsApp with branch delivery for Kharian, Kotla Road, and Gulyana.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

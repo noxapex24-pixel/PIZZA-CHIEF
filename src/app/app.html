@@ -1,0 +1,56 @@
+<div class="min-h-screen flex flex-col bg-[#FFF9EE] text-[#292929] pb-16 lg:pb-0">
+  <!-- Sticky Header & Nav -->
+  <app-navbar />
+
+  <!-- Main Website Sections -->
+  <main class="flex-1">
+    <!-- Hero Banner with CTA & Branch selector -->
+    <app-hero />
+
+    <!-- Special Chef Creations & Midnight Deals -->
+    <app-special-promotions />
+
+    <!-- Complete Pizzas (Premier & Regular) with Stuffed Crust -->
+    <app-pizza-section (customizeRequest)="openCustomizer($event)" />
+
+    <!-- Special Value Deals (Deals 1 to 11) -->
+    <app-deals-section />
+
+    <!-- Signature Platters (Plater, Special Plater, Broast Combo) -->
+    <app-platters-section />
+
+    <!-- Categorized Full Menu (Burgers, Shawarma, Wings, Fries, Pastas, etc) -->
+    <app-menu-section />
+
+    <!-- Beverages, Gourmet Shakes & Ice Cream -->
+    <app-beverages-desserts />
+
+    <!-- Fast Home Delivery & Branch Directory -->
+    <app-home-delivery />
+
+    <!-- Kitchen Showcase / Food Gallery -->
+    <app-food-gallery />
+
+    <!-- About Pizza Chef -->
+    <app-about-section />
+  </main>
+
+  <!-- Complete Footer -->
+  <app-footer />
+
+  <!-- Sticky Mobile Bar -->
+  <app-mobile-bar />
+
+  <!-- Slide-out Cart Drawer -->
+  <app-cart-drawer />
+
+  <!-- Order Receipt Confirmation Modal -->
+  <app-order-receipt-modal />
+
+  <!-- Pizza Customizer Modal -->
+  <app-pizza-customizer-modal
+    [isOpen]="isCustomizerOpen()"
+    [pizza]="pizzaToCustomize()"
+    (closed)="closeCustomizer()"
+  />
+</div>
