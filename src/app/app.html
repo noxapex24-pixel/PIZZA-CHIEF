@@ -2,37 +2,36 @@
   <!-- Sticky Header & Nav -->
   <app-navbar />
 
-  <!-- Main Website Sections -->
+  <!-- Main Website Content -->
   <main class="flex-1">
-    <!-- Hero Banner with CTA & Branch selector -->
-    <app-hero />
+    @if (navService.currentView() === 'home') {
+      <!-- Hero Banner with CTA & Branch selector -->
+      <app-hero />
 
-    <!-- Special Chef Creations & Midnight Deals -->
-    <app-special-promotions />
+      <!-- Fast-Food Explore Menu Categories (6 core categories) -->
+      <app-explore-categories />
 
-    <!-- Complete Pizzas (Premier & Regular) with Stuffed Crust -->
-    <app-pizza-section (customizeRequest)="openCustomizer($event)" />
+      <!-- Featured / Top Picks Section & Prominent Explore Menu CTA Banner -->
+      <app-featured-menu />
 
-    <!-- Special Value Deals (Deals 1 to 11) -->
-    <app-deals-section />
+      <!-- Special Chef Creations & Midnight Deals -->
+      <app-special-promotions />
 
-    <!-- Signature Platters (Plater, Special Plater, Broast Combo) -->
-    <app-platters-section />
+      <!-- Fast Home Delivery & Branch Directory -->
+      <app-home-delivery />
 
-    <!-- Categorized Full Menu (Burgers, Shawarma, Wings, Fries, Pastas, etc) -->
-    <app-menu-section />
+      <!-- Kitchen Showcase / Food Gallery -->
+      <app-food-gallery />
 
-    <!-- Beverages, Gourmet Shakes & Ice Cream -->
-    <app-beverages-desserts />
-
-    <!-- Fast Home Delivery & Branch Directory -->
-    <app-home-delivery />
-
-    <!-- Kitchen Showcase / Food Gallery -->
-    <app-food-gallery />
-
-    <!-- About Pizza Chef -->
-    <app-about-section />
+      <!-- About Pizza Chef -->
+      <app-about-section />
+    } @else if (navService.currentView() === 'menu') {
+      <!-- Dedicated Fast-Food Full Menu Experience -->
+      <app-dedicated-menu />
+    } @else if (navService.currentView() === 'cms') {
+      <!-- Embedded Restaurant Menu & Price CMS Portal -->
+      <app-cms-admin />
+    }
   </main>
 
   <!-- Complete Footer -->
@@ -49,8 +48,8 @@
 
   <!-- Pizza Customizer Modal -->
   <app-pizza-customizer-modal
-    [isOpen]="isCustomizerOpen()"
-    [pizza]="pizzaToCustomize()"
-    (closed)="closeCustomizer()"
+    [isOpen]="navService.isCustomizerOpen()"
+    [pizza]="navService.pizzaToCustomize()"
+    (closed)="navService.closeCustomizer()"
   />
 </div>

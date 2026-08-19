@@ -1468,3 +1468,133 @@ export const CATEGORIES_LIST = [
   { id: 'mocktails', label: 'Mocktails', icon: 'wine_bar' },
   { id: 'sauces', label: 'Extra Sauces', icon: 'soup_kitchen' }
 ];
+
+export type FastFoodCategoryKey = 'burgers' | 'pizza' | 'chicken' | 'sides' | 'drinks' | 'deals' | 'all';
+
+export interface FastFoodCategoryItem {
+  key: FastFoodCategoryKey;
+  label: string;
+  urduLabel: string;
+  emoji: string;
+  icon: string;
+  tagline: string;
+  description: string;
+  image: string;
+  itemCountLabel: string;
+}
+
+export const FAST_FOOD_CATEGORIES: FastFoodCategoryItem[] = [
+  {
+    key: 'burgers',
+    label: 'Burgers',
+    urduLabel: 'برگرز',
+    emoji: '🍔',
+    icon: 'lunch_dining',
+    tagline: 'Crispy & Gourmet',
+    description: 'Crispy Zinger, Mighty Thunder, Chicken Tower & Stacker Burgers.',
+    image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80',
+    itemCountLabel: '6 Varieties'
+  },
+  {
+    key: 'pizza',
+    label: 'Pizza',
+    urduLabel: 'پیزا',
+    emoji: '🍕',
+    icon: 'local_pizza',
+    tagline: 'Artisanal & Stuffed Crust',
+    description: 'Premier Chicken Crust, Crown Crust, Tikka, Fajita & Malai Boti.',
+    image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80',
+    itemCountLabel: '20+ Pizzas'
+  },
+  {
+    key: 'chicken',
+    label: 'Chicken',
+    urduLabel: 'فرائیڈ چکن و ونگز',
+    emoji: '🍗',
+    icon: 'set_meal',
+    tagline: 'Crispy Broast & Wings',
+    description: 'Crispy Fried Broast, 5 Pcs Chicken, Hot Wings & BBQ Glazed Wings.',
+    image: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=600&q=80',
+    itemCountLabel: '7 Specials'
+  },
+  {
+    key: 'sides',
+    label: 'Sides & Platters',
+    urduLabel: 'سائیڈز اور پلیٹرز',
+    emoji: '🍟',
+    icon: 'fastfood',
+    tagline: 'Loaded Fries & Pastas',
+    description: 'Mayo Cheese Fries, Feast Platters, Paratha Rolls, Wraps & Pastas.',
+    image: 'https://images.unsplash.com/photo-1576107232684-1279f3908594?auto=format&fit=crop&w=600&q=80',
+    itemCountLabel: '15+ Items'
+  },
+  {
+    key: 'drinks',
+    label: 'Drinks & Shakes',
+    urduLabel: 'شیکس اور مشروبات',
+    emoji: '🥤',
+    icon: 'local_bar',
+    tagline: 'Gourmet Shakes & Juices',
+    description: 'Ice Cream Shakes, Oreo & Kitkat Shakes, Fresh Fruit Juices & Mocktails.',
+    image: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80',
+    itemCountLabel: '30+ Beverages'
+  },
+  {
+    key: 'deals',
+    label: 'Special Deals',
+    urduLabel: 'اسپیشل ڈیلز',
+    emoji: '⭐',
+    icon: 'stars',
+    tagline: 'Mega Value Combos',
+    description: 'Value Deals 1 to 11, Midnight Savings Pair, & Family Feast Boxes.',
+    image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80',
+    itemCountLabel: '15 Combos'
+  }
+];
+
+export function mapItemToFastFoodCategory(item: MenuItem): FastFoodCategoryKey {
+  switch (item.category) {
+    case 'burgers':
+      return 'burgers';
+    case 'premier-pizza':
+    case 'regular-pizza':
+      return 'pizza';
+    case 'chicken':
+      return 'chicken';
+    case 'loaded-fries':
+    case 'rolls-wraps':
+    case 'pastas-sandwiches':
+    case 'platters':
+    case 'starters':
+    case 'sauces':
+      return 'sides';
+    case 'ice-cream-shakes':
+    case 'chocolate-shakes':
+    case 'fresh-shakes':
+    case 'ice-cream':
+    case 'fruit-juices':
+    case 'mocktails':
+      return 'drinks';
+    case 'deals':
+    case 'midnight-deals':
+      return 'deals';
+    default:
+      return 'sides';
+  }
+}
+
+export const FEATURED_SIGNATURE_ITEMS: {
+  id: string;
+  badge: string;
+  categoryTag: string;
+}[] = [
+  { id: 'prem-chicken-crust', badge: 'Chef Signature', categoryTag: 'Premier Pizza' },
+  { id: 'burger-zinger', badge: 'Best Seller', categoryTag: 'Burgers' },
+  { id: 'platter-special', badge: 'Mega Feast', categoryTag: 'Platters' },
+  { id: 'deal-2', badge: 'Hot Value Deal', categoryTag: 'Special Deals' },
+  { id: 'starter-hot-wings', badge: 'Spicy Favorite', categoryTag: 'Chicken' },
+  { id: 'fries-mayo', badge: 'Crowd Favorite', categoryTag: 'Loaded Sides' },
+  { id: 'choc-oreo', badge: 'Gourmet Shake', categoryTag: 'Drinks' },
+  { id: 'burger-mighty-thunder', badge: 'Monster Double', categoryTag: 'Burgers' }
+];
+

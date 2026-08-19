@@ -1,7 +1,9 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
-import { BRANCH_LOCATIONS } from '../../data/menu.data';
+import { BRANCH_LOCATIONS, FastFoodCategoryKey } from '../../data/menu.data';
+import { NavigationService } from '../../services/navigation.service';
+import { CmsAuthService } from '../../services/cms-auth.service';
 
 @Component({
   selector: 'app-footer',
@@ -41,14 +43,38 @@ import { BRANCH_LOCATIONS } from '../../data/menu.data';
 
           <!-- Col 2: Quick Links (2 cols) -->
           <div class="lg:col-span-2 space-y-4">
-            <h4 class="text-xs font-bold text-[#FFF9EE] uppercase tracking-widest border-b border-white/10 pb-2 font-serif">Menu Links</h4>
+            <h4 class="text-xs font-bold text-[#FFF9EE] uppercase tracking-widest border-b border-white/10 pb-2 font-serif">Explore Menu</h4>
             <ul class="space-y-2.5 text-xs font-light text-neutral-400">
-              <li><a href="#pizzas" class="hover:text-[#F5B51B] transition-colors">Premier Pizzas</a></li>
-              <li><a href="#pizzas" class="hover:text-[#F5B51B] transition-colors">Regular Pizzas</a></li>
-              <li><a href="#deals" class="hover:text-[#F5B51B] transition-colors">Exclusive Deals (1-11)</a></li>
-              <li><a href="#platters" class="hover:text-[#F5B51B] transition-colors">Platters & Combos</a></li>
-              <li><a href="#menu" class="hover:text-[#F5B51B] transition-colors">Burgers & Wings</a></li>
-              <li><a href="#beverages" class="hover:text-[#F5B51B] transition-colors">Shakes & Drinks</a></li>
+              <li>
+                <button (click)="openCategory('pizza')" class="hover:text-[#F5B51B] transition-colors cursor-pointer text-left">
+                  Pizzas & Stuffed Crust
+                </button>
+              </li>
+              <li>
+                <button (click)="openCategory('burgers')" class="hover:text-[#F5B51B] transition-colors cursor-pointer text-left">
+                  Burgers & Combos
+                </button>
+              </li>
+              <li>
+                <button (click)="openCategory('chicken')" class="hover:text-[#F5B51B] transition-colors cursor-pointer text-left">
+                  Fried Chicken & Wings
+                </button>
+              </li>
+              <li>
+                <button (click)="openCategory('deals')" class="hover:text-[#F5B51B] transition-colors cursor-pointer text-left">
+                  Special Value Deals
+                </button>
+              </li>
+              <li>
+                <button (click)="openCategory('sides')" class="hover:text-[#F5B51B] transition-colors cursor-pointer text-left">
+                  Sides & Platters
+                </button>
+              </li>
+              <li>
+                <button (click)="openCategory('drinks')" class="hover:text-[#F5B51B] transition-colors cursor-pointer text-left">
+                  Gourmet Shakes & Drinks
+                </button>
+              </li>
             </ul>
           </div>
 
@@ -79,13 +105,18 @@ import { BRANCH_LOCATIONS } from '../../data/menu.data';
 
         </div>
 
-        <!-- Bottom Copyright -->
+        <!-- Bottom Copyright & CMS link -->
         <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500 font-light">
           <p>© 2026 Pizza Chef. All Rights Reserved. Every Bite Yummy.</p>
           <div class="flex items-center gap-4">
-            <a href="#home" class="hover:text-[#F5B51B] transition-colors">Back to Top</a>
+            <button (click)="navService.goToHome()" class="hover:text-[#F5B51B] transition-colors cursor-pointer">Back to Top</button>
             <span>•</span>
-            <a href="#locations" class="hover:text-[#F5B51B] transition-colors">Branch Directory</a>
+            <button (click)="navService.goToHome('locations')" class="hover:text-[#F5B51B] transition-colors cursor-pointer">Branch Directory</button>
+            <span>•</span>
+            <button (click)="navService.openCms()" class="hover:text-[#F5B51B] text-neutral-400 flex items-center gap-1 transition-colors cursor-pointer">
+              <mat-icon class="text-[13px]! text-[#F5B51B]">admin_panel_settings</mat-icon>
+              <span>Staff CMS</span>
+            </button>
           </div>
         </div>
 
@@ -94,5 +125,11 @@ import { BRANCH_LOCATIONS } from '../../data/menu.data';
   `
 })
 export class Footer {
+  navService = inject(NavigationService);
+  cmsAuth = inject(CmsAuthService);
   branches = BRANCH_LOCATIONS;
+
+  openCategory(category: FastFoodCategoryKey) {
+    this.navService.openCategory(category);
+  }
 }

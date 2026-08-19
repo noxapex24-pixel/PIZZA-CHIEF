@@ -1,13 +1,12 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Navbar } from './components/navbar/navbar';
 import { Hero } from './components/hero/hero';
+import { ExploreCategories } from './components/explore-categories/explore-categories';
+import { FeaturedMenu } from './components/featured-menu/featured-menu';
+import { DedicatedMenu } from './components/dedicated-menu/dedicated-menu';
+import { CmsAdmin } from './components/cms-admin/cms-admin';
 import { SpecialPromotions } from './components/special-promotions/special-promotions';
-import { PizzaSection } from './components/pizza-section/pizza-section';
-import { DealsSection } from './components/deals-section/deals-section';
-import { PlattersSection } from './components/platters-section/platters-section';
-import { MenuSection } from './components/menu-section/menu-section';
-import { BeveragesDesserts } from './components/beverages-desserts/beverages-desserts';
 import { HomeDelivery } from './components/home-delivery/home-delivery';
 import { FoodGallery } from './components/food-gallery/food-gallery';
 import { AboutSection } from './components/about-section/about-section';
@@ -16,7 +15,7 @@ import { OrderReceiptModal } from './components/order-receipt-modal/order-receip
 import { MobileBar } from './components/mobile-bar/mobile-bar';
 import { Footer } from './components/footer/footer';
 import { PizzaCustomizerModal } from './components/pizza-customizer-modal/pizza-customizer-modal';
-import { MenuItem } from './data/menu.data';
+import { NavigationService } from './services/navigation.service';
 
 @Component({
   selector: 'app-root',
@@ -25,12 +24,11 @@ import { MenuItem } from './data/menu.data';
     CommonModule,
     Navbar,
     Hero,
+    ExploreCategories,
+    FeaturedMenu,
+    DedicatedMenu,
+    CmsAdmin,
     SpecialPromotions,
-    PizzaSection,
-    DealsSection,
-    PlattersSection,
-    MenuSection,
-    BeveragesDesserts,
     HomeDelivery,
     FoodGallery,
     AboutSection,
@@ -44,16 +42,5 @@ import { MenuItem } from './data/menu.data';
   styleUrl: './app.css'
 })
 export class App {
-  isCustomizerOpen = signal<boolean>(false);
-  pizzaToCustomize = signal<MenuItem | null>(null);
-
-  openCustomizer(pizza: MenuItem) {
-    this.pizzaToCustomize.set(pizza);
-    this.isCustomizerOpen.set(true);
-  }
-
-  closeCustomizer() {
-    this.isCustomizerOpen.set(false);
-    this.pizzaToCustomize.set(null);
-  }
+  navService = inject(NavigationService);
 }

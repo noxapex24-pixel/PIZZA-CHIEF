@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { CartService } from '../../services/cart.service';
+import { NavigationService } from '../../services/navigation.service';
 
 @Component({
   selector: 'app-hero',
@@ -47,23 +48,26 @@ import { CartService } from '../../services/cart.service';
 
           <!-- Luxury Action Buttons -->
           <div class="flex flex-wrap items-center justify-center gap-4">
-            <a
-              id="hero-order-now-cta"
-              href="#menu"
-              class="bg-[#C91824] hover:bg-[#7F1018] text-white font-bold text-xs sm:text-sm uppercase tracking-widest px-8 py-3.5 rounded-sm shadow-xl hover:shadow-[#C91824]/35 transition-all flex items-center gap-2"
+            <button
+              id="hero-explore-menu-cta"
+              type="button"
+              (click)="navService.openMenu('all')"
+              class="bg-[#C91824] hover:bg-[#7F1018] text-white font-bold text-xs sm:text-sm uppercase tracking-widest px-8 py-3.5 rounded-xs shadow-xl hover:shadow-[#C91824]/35 transition-all flex items-center gap-2 cursor-pointer group"
             >
               <mat-icon class="text-[18px]!">restaurant_menu</mat-icon>
-              <span>Order Online</span>
-            </a>
+              <span>Explore Menu</span>
+              <mat-icon class="text-[#F5B51B] group-hover:translate-x-1 transition-transform text-[16px]!">arrow_forward</mat-icon>
+            </button>
 
-            <a
+            <button
               id="hero-view-deals-cta"
-              href="#deals"
-              class="bg-[#F5B51B] hover:bg-[#D9B45B] text-[#151515] font-extrabold text-xs sm:text-sm uppercase tracking-widest px-8 py-3.5 rounded-sm shadow-xl hover:shadow-[#F5B51B]/35 transition-all flex items-center gap-2"
+              type="button"
+              (click)="navService.openCategory('deals')"
+              class="bg-[#F5B51B] hover:bg-[#D9B45B] text-[#151515] font-extrabold text-xs sm:text-sm uppercase tracking-widest px-8 py-3.5 rounded-xs shadow-xl hover:shadow-[#F5B51B]/35 transition-all flex items-center gap-2 cursor-pointer"
             >
-              <mat-icon class="text-[#151515] text-[18px]!">local_offer</mat-icon>
+              <mat-icon class="text-[#151515] text-[18px]!">stars</mat-icon>
               <span>Special Deals</span>
-            </a>
+            </button>
 
             <a
               id="hero-call-now-cta"
@@ -80,8 +84,12 @@ import { CartService } from '../../services/cart.service';
         <div class="pt-8 border-t border-white/10">
           <div class="grid grid-cols-2 md:grid-cols-4 gap-6 lg:gap-8">
             
-            <!-- Dish 1 -->
-            <a href="#pizzas" class="flex flex-col items-center text-center group cursor-pointer">
+            <!-- Dish 1: Pizza -->
+            <button
+              type="button"
+              (click)="navService.openCategory('pizza')"
+              class="flex flex-col items-center text-center group cursor-pointer"
+            >
               <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-[#F5B51B] group-hover:border-[#C91824] shadow-lg mb-3 bg-[#292929] group-hover:scale-105 transition-all duration-300">
                 <img
                   src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=300&q=80"
@@ -96,10 +104,14 @@ import { CartService } from '../../services/cart.service';
               <p class="text-[11px] text-neutral-400 mt-0.5 line-clamp-1">
                 Tikka Chicken, Mozzarella, Olives
               </p>
-            </a>
+            </button>
 
-            <!-- Dish 2 -->
-            <a href="#menu" class="flex flex-col items-center text-center group cursor-pointer">
+            <!-- Dish 2: Chicken -->
+            <button
+              type="button"
+              (click)="navService.openCategory('chicken')"
+              class="flex flex-col items-center text-center group cursor-pointer"
+            >
               <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-[#F5B51B] group-hover:border-[#C91824] shadow-lg mb-3 bg-[#292929] group-hover:scale-105 transition-all duration-300">
                 <img
                   src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=300&q=80"
@@ -114,28 +126,36 @@ import { CartService } from '../../services/cart.service';
               <p class="text-[11px] text-neutral-400 mt-0.5 line-clamp-1">
                 Prime Crispy Chicken, Fries & Dip
               </p>
-            </a>
+            </button>
 
-            <!-- Dish 3 -->
-            <a href="#pizzas" class="flex flex-col items-center text-center group cursor-pointer">
+            <!-- Dish 3: Burgers -->
+            <button
+              type="button"
+              (click)="navService.openCategory('burgers')"
+              class="flex flex-col items-center text-center group cursor-pointer"
+            >
               <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-[#F5B51B] group-hover:border-[#C91824] shadow-lg mb-3 bg-[#292929] group-hover:scale-105 transition-all duration-300">
                 <img
-                  src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=300&q=80"
-                  alt="Signature Double Beast Pizza"
+                  src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=300&q=80"
+                  alt="Zinger & Mighty Thunder Burger"
                   class="w-full h-full object-cover"
                   referrerpolicy="no-referrer"
                 />
               </div>
               <h3 class="text-sm font-bold text-white group-hover:text-[#F5B51B] transition-colors font-serif">
-                Double Beast Pizza
+                Zinger & Mighty Burgers
               </h3>
               <p class="text-[11px] text-neutral-400 mt-0.5 line-clamp-1">
-                Stuffed Crust, Double Cheesy Fill
+                Crispy Fillet, Fresh Lettuce & Sauce
               </p>
-            </a>
+            </button>
 
-            <!-- Dish 4 -->
-            <a href="#platters" class="flex flex-col items-center text-center group cursor-pointer">
+            <!-- Dish 4: Platters & Sides -->
+            <button
+              type="button"
+              (click)="navService.openCategory('sides')"
+              class="flex flex-col items-center text-center group cursor-pointer"
+            >
               <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-[#F5B51B] group-hover:border-[#C91824] shadow-lg mb-3 bg-[#292929] group-hover:scale-105 transition-all duration-300">
                 <img
                   src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=300&q=80"
@@ -150,7 +170,7 @@ import { CartService } from '../../services/cart.service';
               <p class="text-[11px] text-neutral-400 mt-0.5 line-clamp-1">
                 Burger, Wings, Rice & Fries
               </p>
-            </a>
+            </button>
 
           </div>
         </div>
@@ -161,4 +181,5 @@ import { CartService } from '../../services/cart.service';
 })
 export class Hero {
   cartService = inject(CartService);
+  navService = inject(NavigationService);
 }
